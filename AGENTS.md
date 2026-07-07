@@ -31,6 +31,7 @@ categories: [category1, category2]
 |---|---|---|
 | `posts/` | Source | Markdown posts (your input) |
 | `publish.py` | Source | Build script — reads frontmatter, runs pandoc, outputs HTML |
+| `serve.sh` | Source | Build + local server script (runs publish.py then http.server) |
 | `config.yml` | Source | Site title, domain, icon |
 | `css/main.css` | Source | Blog styling, dark mode, sidenote styles |
 | `publish.py` (FOOTNOTE_JS) | Source | Inline JS for sidenote positioning & narrow-screen tooltip |
@@ -44,9 +45,8 @@ categories: [category1, category2]
 # Build all posts locally (requires pandoc)
 python3 publish.py
 
-# Serve the generated site locally (static HTTP server)
-python3 -m http.server 8000
-# Open http://localhost:8000 in a browser
+# Build + serve locally (http://localhost:8000)
+./serve.sh
 ```
 
 ## Architecture notes
