@@ -489,7 +489,7 @@ def reorganize_footnotes(html):
             f'<span class="sidenote-wrapper">'
             f'<a href="#fn{fn_id}" class="footnote-ref" id="fnref{fn_id}">'
             f'<sup>{fn_id}</sup></a>'
-            f'<span class="sidenote-content" data-fn="{fn_id}">{content}</span>'
+            f'<span class="sidenote-content" data-fn="{fn_id}"><span class="sidenote-number">{fn_id}.</span><span class="sidenote-text">{content}</span></span>'
             f'</span>'
         )
 

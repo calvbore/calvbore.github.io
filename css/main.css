@@ -306,6 +306,9 @@ small {
     background: var(--fn-highlight);
   }
 }
+.sidenote-number {
+  font-weight: 600;
+}
 .footnotes {
   font-size: 0.85em;
   color: var(--text-secondary);
@@ -329,21 +332,30 @@ small {
     margin: 0 auto;
   }
   .sidenote-content {
-    display: block;
+    display: grid;
+    grid-template-columns: 1.5em 1fr;
+    gap: 0.3em;
     position: absolute;
-    left: calc(100% + 30px);
+    left: calc(100% + 12px);
     width: 270px;
-    border-left: 1px solid var(--border);
-    padding-left: 12px;
     text-align: left;
   }
   .sidenote-content p {
     margin: 0 0 0.4em;
   }
+  .sidenote-number {
+    text-align: right;
+  }
+  .sidenote-text {
+    border-left: 1px solid var(--border);
+    padding-left: 12px;
+  }
 }
 
 @media (max-width: 1023px) {
   .sidenote-content {
+    grid-template-columns: 1.5em 1fr;
+    gap: 0.3em;
     position: fixed;
     z-index: 100;
     background: var(--card-bg);
@@ -356,8 +368,15 @@ small {
   .sidenote-content p {
     margin: 0 0 0.4em;
   }
+  .sidenote-number {
+    text-align: right;
+  }
+  .sidenote-text {
+    border-left: 1px solid var(--border);
+    padding-left: 12px;
+  }
   .sidenote-wrapper.active .sidenote-content {
-    display: block;
+    display: grid;
   }
 }
 
