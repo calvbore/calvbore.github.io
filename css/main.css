@@ -8,6 +8,7 @@
   --card-bg: #ede8dd;
   --code-bg: #e9e4d8;
   --blockquote-border: #ddd;
+  --fn-highlight: rgba(255, 200, 50, 0.12);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -21,6 +22,7 @@
     --card-bg: #252525;
     --code-bg: #2a2a2a;
     --blockquote-border: #444;
+    --fn-highlight: rgba(255, 200, 50, 0.07);
   }
 }
 
@@ -34,6 +36,7 @@ html.light {
   --card-bg: #ede8dd;
   --code-bg: #e9e4d8;
   --blockquote-border: #ddd;
+  --fn-highlight: rgba(255, 200, 50, 0.12);
 }
 
 html.dark {
@@ -46,6 +49,7 @@ html.dark {
   --card-bg: #252525;
   --code-bg: #2a2a2a;
   --blockquote-border: #444;
+  --fn-highlight: rgba(255, 200, 50, 0.07);
 }
 
 * {
@@ -282,9 +286,25 @@ small {
   font-size: 0.85em;
   line-height: 1.4;
   color: var(--text-secondary);
+  transition: background-color 0.2s;
+  border-radius: 4px;
 }
 .sidenote-content p {
   margin: 0;
+}
+.sidenote-wrapper .footnote-ref {
+  display: inline-block;
+  padding: 0 2px;
+  border-radius: 3px;
+  transition: background-color 0.2s;
+}
+@media (min-width: 1024px) {
+  .sidenote-wrapper:hover .footnote-ref {
+    background: var(--fn-highlight);
+  }
+  .sidenote-wrapper:hover .sidenote-content {
+    background: var(--fn-highlight);
+  }
 }
 .footnotes {
   font-size: 0.85em;
