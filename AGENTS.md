@@ -56,6 +56,7 @@ python3 publish.py
 - **Generated files are committed to the repo** — this is intentional so GitHub Pages can serve them directly without an extra build step. Run `python3 publish.py` before every commit to regenerate them.
 - Dark/light mode toggle is pure CSS/JS (no framework).
 - Categories are derived from the `categories` field in each post's frontmatter.
+- **Category sort order**: category pages default to date-descending. Set `category_sort: {category: alphabetical}` in `config.yml` to sort a category's posts alphabetically by title (case-insensitive) instead. Only `alphabetical` is supported; any other value falls back to date order.
 - **Sidenote margin-footnotes**: `reorganize_footnotes()` in `publish.py` runs post-pandoc: extracts footnote content from the end-section via regex, wraps each footnote ref with `.sidenote-wrapper`/`.sidenote-content`, and replaces the end-section with a compact version. `FOOTNOTE_JS` positions sidenotes on load/resize and handles narrow-screen click-to-expand tooltips. On wide screens (≥1024px), sidenote width adapts via JS (`avail = innerWidth - content.rightEdge - 30px - 20px`, clamped 150–270px).
 
 ## Constraints

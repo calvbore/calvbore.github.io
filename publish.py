@@ -628,12 +628,18 @@ def main():
     print("Generated index.html")
 
     # Category pages
+    category_sort = config.get('category_sort', {})
     for cat in categories:
         cat_file = category_slug_map[cat]
-        cat_items = [
-            make_toc_item(config, m) for m in sorted_metadatas
+        posts_for_cat = [
+            m for m in metadatas
             if cat in [c.lower() for c in m.get('categories', [])]
         ]
+        if category_sort.get(cat) == 'alphabetical':
+            posts_for_cat.sort(key=lambda m: m.get('title', '').lower())
+        else:
+            posts_for_cat.sort(key=lambda m: m.get('date', ''), reverse=True)
+        cat_items = [make_toc_item(config, m) for m in posts_for_cat]
         with open(cat_file, 'w') as f:
             f.write(make_toc(cat_items, categories, category_slug_map, cat.capitalize(), show_home=True))
     print(f"Generated {len(categories)} category pages")
