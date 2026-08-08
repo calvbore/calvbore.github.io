@@ -39,6 +39,14 @@ categories: [category1, category2]
 | `feed.xml` | Generated | RSS feed |
 | `*.html` (at root) | Generated | Per-category post listings (e.g. `general.html`) |
 
+## Stylistic inspiration
+
+- [vitalik.eth.limo](https://vitalik.eth.limo)
+- [shaping.systems](https://shaping.systems)
+- [turntrout.com](https://turntrout.com)
+- [gwern.net](https://gwern.net)
+- [lesswrong.com](https://lesswrong.com)
+
 ## Dev commands
 
 ```sh
