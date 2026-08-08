@@ -185,7 +185,7 @@ e.preventDefault();if(window.innerWidth<1024){var w=r.closest('.sidenote-wrapper
 RSS_LINK = '<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="{title}">\n'
 
 TITLE_TEMPLATE = '''<br>
-<h1 style="margin-bottom:7px"> {title} </h1>
+<h1 style="margin-bottom:7px; font-family:'iA Writer Quattro', Georgia, 'Times New Roman', Times, serif"> {title} </h1>
 <small style="float:left; color: #888"> {date} </small>
 <small style="float:right; color: #888"><a href="/index.html">See all posts</a></small>
 <br><br><br>
@@ -196,7 +196,7 @@ HOME_LINK = '<small style="float:left;color:var(--text-secondary)"><a href="/ind
 
 TOC_TITLE_TEMPLATE = '''<title> {title} </title>
 <br>
-<center><h1 style="border-bottom:0px; font-family:Georgia,'Times New Roman',Times,serif"> {title} </h1></center>
+<center><h1 style="border-bottom:0px; font-family:'iA Writer Quattro', Georgia, 'Times New Roman', Times, serif"> {title} </h1></center>
 '''
 
 FOOTER = '</div>'
@@ -210,7 +210,7 @@ TOC_ITEM_TEMPLATE = '''<li>
     <h3 style="margin-top:12px;margin-bottom:0">
       <a class="post-link" href="{link}">{title}</a>
     </h3>
-    <div style="font-size:0.85em; font-family:monospace; color:var(--text-secondary);margin-top:-4px">{word_count}</div>
+    <div style="font-size:0.85em; font-family:'Courier New', monospace; color:var(--text-secondary);margin-top:-4px">{word_count}</div>
 </li>
 '''
 
@@ -327,7 +327,7 @@ def build_post_html(metadata, body_html, config, category_slug_map):
     cat_line = f'<div style="font-size:0.85em; color:var(--text-secondary); margin:6px 0"><hr style="border:none;border-top:1px solid var(--border);margin:4px 0">{cat_links}<hr style="border:none;border-top:1px solid var(--border);margin:4px 0"></div>\n' if cat_links else ''
 
     wc = format_word_count(metadata.get('word_count', 0))
-    wc_line = f'<div style="font-size:0.85em; font-family:monospace; color:var(--text-secondary);margin-bottom:0">{wc}</div>\n' if wc else ''
+    wc_line = f'<div style="font-size:0.85em; font-family:\'Courier New\', monospace; color:var(--text-secondary);margin-bottom:0">{wc}</div>\n' if wc else ''
 
     footer_date = get_linked_date(date)
     footer_cats = ' · '.join(
