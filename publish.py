@@ -20,6 +20,8 @@ except ImportError:
 
 POSTS_DIR = 'posts'
 
+TOC_PREVIEW_MAX_WORDS = 150
+
 
 def load_config():
     with open('config.yml') as f:
@@ -210,7 +212,7 @@ TOC_ITEM_TEMPLATE = '''<li>
     <h3 style="margin-top:12px;margin-bottom:0">
       <a class="post-link" href="{link}">{title}</a>
     </h3>
-    <div style="font-size:0.85em; font-family:'Courier New', monospace; color:var(--text-secondary);margin-top:-4px">{word_count}</div>
+{preview}
 </li>
 '''
 
@@ -255,11 +257,24 @@ def make_categories_header(categories, category_slug_map):
 
 def make_toc_item(config, metadata):
     link = get_post_output_path(metadata)
+    wc = format_word_count(metadata.get('word_count', 0))
+    preview = f'    <div class="post-toc-foot"><span class="post-word-count">{wc}</span></div>\n'
+    count = metadata.get('word_count', 0)
+    if count and count < TOC_PREVIEW_MAX_WORDS and metadata.get('_preview_html'):
+        preview = (
+            '    <div class="post-toc-foot">\n'
+            f'      <span class="post-word-count">{wc}</span>\n'
+            '      <details class="post-preview">\n'
+            '        <summary></summary>\n'
+            f'        <div class="post-preview-body">{metadata["_preview_html"]}</div>\n'
+            '      </details>\n'
+            '    </div>\n'
+        )
     return TOC_ITEM_TEMPLATE.format(
         date=get_linked_date(metadata.get('date', '')),
         link=f"/{link}",
         title=metadata.get('title', 'Untitled'),
-        word_count=format_word_count(metadata.get('word_count', 0)),
+        preview=preview,
     )
 
 
@@ -594,6 +609,12 @@ def main():
                 ['pandoc', '-f', 'markdown', '-t', 'html', '--mathjax', tmp_path],
                 capture_output=True, text=True, check=True,
             )
+            preview_html = defancify(result.stdout)
+            preview_html = re.sub(
+                r'<section[^>]*id="footnotes".*?</section>',
+                '', preview_html, flags=re.DOTALL,
+            )
+            metadata['_preview_html'] = preview_html
             body_html = wrap_code_blocks(result.stdout)
             body_html = wrap_math_blocks(body_html)
             body_html = reorganize_footnotes(body_html)
