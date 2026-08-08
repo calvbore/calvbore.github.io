@@ -1,0 +1,9 @@
+# Copy this file to `vault.local` and set VAULT_SOURCE to the full path of
+# this machine's folder of ready-to-publish blog posts inside your Obsidian
+# vault. vault.local is gitignored, so each clone can point at its own vault.
+#
+# Path format depends on the machine:
+#   WSL:        /mnt/c/Users/you/Obsidian-vault/blog
+#   macOS/Linux: /home/you/Obsidian-vault/blog
+#   git-bash:   C:/Users/you/Obsidian-vault/blog
+VAULT_SOURCE="/path/to/Obsidian-vault/blog"

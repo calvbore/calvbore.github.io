@@ -5,8 +5,10 @@ Personal blog at `cqb.github.io` built with a Python/pandoc static site generato
 ## Adding a post
 
 1. Write markdown in Obsidian (or any editor) with YAML frontmatter.
-2. Drop the `.md` file into `posts/slug.md` — date is read from the `date` field in frontmatter.
+2. Drop the `.md` file into `posts/slug.md` — date is read from the `date` field in frontmatter, OR copy it over with `./sync_posts.sh` from the vault folder configured in `vault.local` (see `vault.local.example`; the config is gitignored).
 3. Run `python3 publish.py` to regenerate `index.html`, category pages, and `feed.xml`, then commit everything and push to `main`.
+
+`./publish-from-vault.sh` does steps 2–3 in one go (sync then build).
 
 Do **not** edit generated files (`index.html`, `feed.xml`, category `.html` files, or post `.html` files) by hand — they are overwritten on every build.
 
@@ -32,6 +34,10 @@ categories: [category1, category2]
 | `posts/` | Source | Markdown posts (your input) |
 | `publish.py` | Source | Build script — reads frontmatter, runs pandoc, outputs HTML |
 | `serve.sh` | Source | Build + local server script (runs publish.py then http.server) |
+| `sync_posts.sh` | Source | Copy vault `.md` posts into `posts/` (config in `vault.local`, gitignored) |
+| `publish-from-vault.sh` | Source | Sync posts from vault, then run publish.py |
+| `vault.local.example` | Source | Template for per-machine vault path config |
+| `vault.local` | Source (gitignored) | Local vault path config, per machine |
 | `config.yml` | Source | Site title, domain, icon |
 | `css/main.css` | Source | Blog styling, dark mode, sidenote styles |
 | `publish.py` (FOOTNOTE_JS) | Source | Inline JS for sidenote positioning & narrow-screen tooltip |
