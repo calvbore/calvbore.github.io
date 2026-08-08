@@ -196,7 +196,7 @@ HOME_LINK = '<small style="float:left;color:var(--text-secondary)"><a href="/ind
 
 TOC_TITLE_TEMPLATE = '''<title> {title} </title>
 <br>
-<center><h1 style="border-bottom:0px; font-family:'iA Writer Quattro', Georgia, 'Times New Roman', Times, serif"> {title} </h1></center>
+<center><h1 style="border-bottom:0px; font-size:1.4em; font-family:'iA Writer Quattro', Georgia, 'Times New Roman', Times, serif"> {title} </h1></center>
 '''
 
 FOOTER = '</div>'
