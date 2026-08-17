@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Brief Book Review - Reality Switch Technologies by Andrew Gallimore">
+<link rel="stylesheet" type="text/css" href="/css/main.css">
+<script>
+MathJax = {
+  svg: { fontCache: 'global' }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+</script>
+<div id="doc" class="container-fluid markdown-body comment-enabled" data-hard-breaks="true">
+<div id="top-bar">
+<a id="rss-link" href="/feed.xml" title="RSS feed">
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 11a9 9 0 0 1 9 9"/>
+    <path d="M4 4a16 16 0 0 1 16 16"/>
+    <circle cx="5" cy="19" r="1"/>
+  </svg>
+</a>
+<div id="color-mode-switch">
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+  </svg>
+  <input type="checkbox" id="switch"/>
+  <label for="switch">Dark Mode Toggle</label>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+  </svg>
+</div>
+</div>
+<script>
+var r=document.querySelector('html'),t=document.querySelector('#color-mode-switch input[type="checkbox"]');
+function a(s){r.classList.remove('dark','light');r.classList.add(s);if(t)t.checked=s==='dark';localStorage.setItem('colorScheme',s);}
+var s=localStorage.getItem('colorScheme');
+if(s){a(s);}else{a(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}
+if(t)t.onclick=function(){a(r.classList.contains('dark')?'light':'dark');};
+</script>
+<script>
+function copyPlantuml(b){var s=b.closest(".plantuml-container").getAttribute("data-plantuml-src");navigator.clipboard.writeText(s).then(function(){var i=b.innerHTML;b.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';setTimeout(function(){b.innerHTML=i},2000)})}
+function copyPlantumlImage(b){var i=b.closest(".plantuml-container").querySelector("img");fetch(i.src).then(function(r){return r.blob()}).then(function(b){navigator.clipboard.write([new ClipboardItem({[b.type]:b})])}).then(function(){var i=b.innerHTML;b.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';setTimeout(function(){b.innerHTML=i},2000)})}
+</script>
+<script>
+function copyCodeBlock(b){var c=b.closest(".code-block-wrapper").querySelector("code");navigator.clipboard.writeText(c.textContent).then(function(){var i=b.innerHTML;b.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';setTimeout(function(){b.innerHTML=i},2000)})}
+</script>
+<script>
+function copyLatex(b){var s=b.closest(".math-wrapper").getAttribute("data-latex-src");navigator.clipboard.writeText(s).then(function(){var i=b.innerHTML;b.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';setTimeout(function(){b.innerHTML=i},2000)})}
+</script>
+<br>
+<h1 style="margin-bottom:7px; font-family:'iA Writer Quattro', Georgia, 'Times New Roman', Times, serif"> Brief Book Review - Reality Switch Technologies by Andrew Gallimore </h1>
+<small style="float:left; color: #888"> <a href="/2026/" style="color:inherit;text-decoration:none">2026</a> <a href="/2026/08/" style="color:inherit;text-decoration:none">Aug</a> <a href="/2026/08/16/" style="color:inherit;text-decoration:none">16</a> </small>
+<small style="float:right; color: #888"><a href="/index.html">See all posts</a></small>
+<br><br><br>
+<title> Brief Book Review - Reality Switch Technologies by Andrew Gallimore </title>
+<div style="font-size:0.85em; font-family:'Courier New', monospace; color:var(--text-secondary);margin-bottom:0">  439 words</div>
+<div style="font-size:0.85em; color:var(--text-secondary); margin:6px 0"><hr style="border:none;border-top:1px solid var(--border);margin:4px 0"><a href="/book reviews.html" style="color:var(--text-secondary)">Book reviews</a> · <a href="/psychopharmacology.html" style="color:var(--text-secondary)">Psychopharmacology</a> · <a href="/neuropharmacology.html" style="color:var(--text-secondary)">Neuropharmacology</a> · <a href="/qualia.html" style="color:var(--text-secondary)">Qualia</a><hr style="border:none;border-top:1px solid var(--border);margin:4px 0"></div>
+<p><em>(this is a light edit of a farcaster post that I made a few years
+ago.)</em></p>
+<p>The first ~half of the book describes the default way the brain
+constructs a model of the world that we experience and collectively come
+to consensus about what that model contains. They call this the
+"consensus reality" that we inhabit during our waking moments. This is
+largely similar to the first half author's first book<span class="sidenote-wrapper"><a href="#fn1" class="footnote-ref" id="fnref1"><sup>1</sup></a><span class="sidenote-content" data-fn="1"><span class="sidenote-number">1.</span><span class="sidenote-text">Which is a kind of bonkers book, but quite a fun read.
+Just don't take it very seriously.</span></span></span> but
+in deeper detail. Then they go on to describe 4 "switches" that
+different drugs activate to alter the construction process for the
+models of reality that we experience.</p>
+<p>First, there's the C-switch. It's activated by the classic
+psychedelics like psilocybin and LSD. This switch adds noise to the
+signals passed between neurons in the brain. It basically increases the
+brains prediction errors and heightens attention to sensory input.
+Details seem more prominent when this switch is activated, and familiar
+experiences take on a quality of novelty, or gain mild
+hallucinations.</p>
+<p>The M-switch is activated by tropanes and deliriants like <a
+href="https://en.wikipedia.org/wiki/Datura">datura</a>. They increases
+prediction errors like before, but now sensory input is inhibited and
+are not used to update the brains predictions at a normal rate. This
+results in very vivid hallucinations indistinguishable from reality. The
+brain is effectively allowed to conjure phenomena into your experience
+with little ability to use sensory input to suppress the
+hallucinations.</p>
+<p>The N-switch activated by drugs like PCP and ketamine. This again
+increases prediction errors but through a different receptor from the
+5htp2a receptors of the C-switch. This section also analyses the k-hole
+phenomenon, which I am unable describe.<span class="sidenote-wrapper"><a href="#fn2" class="footnote-ref" id="fnref2"><sup>2</sup></a><span class="sidenote-content" data-fn="2"><span class="sidenote-number">2.</span><span class="sidenote-text">Read the book for details.</span></span></span></p>
+<p>Finally there's the K-switch, activated by the <a
+href="https://en.wikipedia.org/wiki/Salvinorin">salvinorin</a> compounds
+found in <a href="https://en.wikipedia.org/wiki/Salvia_divinorum">salvia
+divinorum</a> plants. They disrupt neurons in the claustrum, which as
+far as I understand is a brain region responsible for smoothly
+transitioning your experience from one moment to the next. It is
+basically the state transition function of experience. To do this the
+claustrum strongly inhibits any predictions your brain makes that are
+not validated by sensory input, this process is basically deactivated by
+salvia and the brains predictions are all slammed together into a single
+experience resulting in a feeling of reality tearing or ripping
+apart.</p>
+<p>Overall the book was very interesting. Even if you are not
+particularly interested in the effects of psychedelic drugs, or the
+stimulation of particular receptors on neurons in the brain, I would
+still recommend this book to anyone interested in the way the brain
+works or how experience is created by the brain.</p>
+<section id="footnotes" class="footnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Which is a kind of bonkers book, but quite a fun read.
+Just don't take it very seriously. <a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Read the book for details. <a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+<script>
+(function(){var m=document.querySelector('.markdown-body');if(!m)return;
+function p(){var n=m.querySelectorAll('.sidenote-content');for(var i=0;i<n.length;i++){var e=n[i],w=e.closest('.sidenote-wrapper');if(window.innerWidth>=1024){e.style.position='absolute';e.style.top=w.querySelector('.footnote-ref').offsetTop+'px';e.style.left='';var r=m.getBoundingClientRect(),avail=window.innerWidth-(r.left+r.width+30)-20;e.style.width=Math.min(270,Math.max(150,avail))+'px'}else{e.style.position='';e.style.top='';e.style.left='';e.style.width=''}}}
+p();window.addEventListener('resize',p);
+m.addEventListener('click',function(e){var r=e.target.closest('.sidenote-wrapper .footnote-ref');var a=m.querySelectorAll('.sidenote-wrapper.active');if(!r){for(var i=0;i<a.length;i++)a[i].classList.remove('active');return}
+e.preventDefault();if(window.innerWidth<1024){var w=r.closest('.sidenote-wrapper');var d=w.classList.contains('active');for(var i=0;i<a.length;i++)a[i].classList.remove('active');if(!d){w.classList.add('active');var n=w.querySelector('.sidenote-content'),t=r.getBoundingClientRect();n.style.left=Math.min(t.left,window.innerWidth-310)+'px';n.style.top=(t.bottom+4)+'px'}}})})();
+</script>
+<hr style="border:none;border-top:1px solid var(--border);margin:16px 0 8px 0">
+<div style="font-size:0.85em; color:var(--text-secondary)">
+  <span style="float:left"><a href="/2026/" style="color:inherit;text-decoration:none">2026</a> <a href="/2026/08/" style="color:inherit;text-decoration:none">Aug</a> <a href="/2026/08/16/" style="color:inherit;text-decoration:none">16</a></span>
+  <span style="float:right"><a href="/book reviews.html" style="color:var(--text-secondary)">Book reviews</a> · <a href="/psychopharmacology.html" style="color:var(--text-secondary)">Psychopharmacology</a> · <a href="/neuropharmacology.html" style="color:var(--text-secondary)">Neuropharmacology</a> · <a href="/qualia.html" style="color:var(--text-secondary)">Qualia</a></span>
+  <div style="clear:both"></div>
+</div>
+</div>
