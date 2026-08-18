@@ -186,10 +186,10 @@ e.preventDefault();if(window.innerWidth<1024){var w=r.closest('.sidenote-wrapper
 
 RSS_LINK = '<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="{title}">\n'
 
-TITLE_TEMPLATE = '''<br>
+TITLE_TEMPLATE = '''{home_link}
+<br>
 <h1 style="margin-bottom:7px; font-family:'iA Writer Quattro', Georgia, 'Times New Roman', Times, serif"> {title} </h1>
 <small style="float:left; color: #888"> {date} </small>
-<small style="float:right; color: #888"><a href="/index.html">See all posts</a></small>
 <br><br><br>
 <title> {title} </title>
 '''
@@ -366,7 +366,7 @@ def build_post_html(metadata, body_html, config, category_slug_map):
         + PLANTUML_JS
         + CODE_COPY_JS
         + MATH_COPY_JS
-        + TITLE_TEMPLATE.format(title=title, date=get_linked_date(date))
+        + TITLE_TEMPLATE.format(title=title, date=get_linked_date(date), home_link=HOME_LINK)
         + wc_line
         + cat_line
         + body_html
