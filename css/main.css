@@ -308,6 +308,10 @@ ul.post-list li {
   color: var(--link);
 }
 
+.toc-category-pinned a {
+  font-weight: 600;
+}
+
 /* Post content (pandoc output) */
 .markdown-body {
   font-family: Georgia, 'Times New Roman', Times, serif;

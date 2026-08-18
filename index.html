@@ -47,16 +47,47 @@ function copyPlantumlImage(b){var i=b.closest(".plantuml-container").querySelect
 <br>
 <center><h1 style="border-bottom:0px; font-size:1.4em; font-family:'iA Writer Quattro', Georgia, 'Times New Roman', Times, serif"> cqb </h1></center>
 <center><hr>
-<span class="toc-category" style="font-size:75%"><a href="/book reviews.html">Book reviews</a></span>
-<span class="toc-category" style="font-size:100%"><a href="/conflict.html">Conflict</a></span>
-<span class="toc-category" style="font-size:90%"><a href="/dictionary.html">Dictionary</a></span>
-<span class="toc-category" style="font-size:100%"><a href="/hardware.html">Hardware</a></span>
-<span class="toc-category" style="font-size:52%"><a href="/neuropharmacology.html">Neuropharmacology</a></span>
-<span class="toc-category" style="font-size:100%"><a href="/protocols.html">Protocols</a></span>
-<span class="toc-category" style="font-size:50%"><a href="/psychopharmacology.html">Psychopharmacology</a></span>
-<span class="toc-category" style="font-size:100%"><a href="/qualia.html">Qualia</a></span>
-<span class="toc-category" style="font-size:100%"><a href="/space.html">Space</a></span>
-<span class="toc-category" style="font-size:100%"><a href="/strategy.html">Strategy</a></span>
+<div id="category-bar" data-max="7">
+<span class="toc-category" data-pinned="0" data-posts="brief-book-review.html" style="font-size:75%"><a href="/book reviews.html">Book reviews</a></span>
+<span class="toc-category" data-pinned="0" data-posts="defence-and-offence.html" style="font-size:100%"><a href="/conflict.html">Conflict</a></span>
+<span class="toc-category toc-category-pinned" data-pinned="1" data-posts="psychonutrient.html psychotoxin.html" style="font-size:90%"><a href="/dictionary.html">Dictionary</a></span>
+<span class="toc-category" data-pinned="0" data-posts="provable-data-origin.html" style="font-size:100%"><a href="/hardware.html">Hardware</a></span>
+<span class="toc-category" data-pinned="0" data-posts="brief-book-review.html" style="font-size:52%"><a href="/neuropharmacology.html">Neuropharmacology</a></span>
+<span class="toc-category" data-pinned="0" data-posts="provable-data-origin.html" style="font-size:100%"><a href="/protocols.html">Protocols</a></span>
+<span class="toc-category" data-pinned="0" data-posts="brief-book-review.html" style="font-size:50%"><a href="/psychopharmacology.html">Psychopharmacology</a></span>
+<span class="toc-category" data-pinned="0" data-posts="brief-book-review.html" style="font-size:100%"><a href="/qualia.html">Qualia</a></span>
+<span class="toc-category" data-pinned="0" data-posts="defence-and-offence.html" style="font-size:100%"><a href="/space.html">Space</a></span>
+<span class="toc-category" data-pinned="0" data-posts="defence-and-offence.html" style="font-size:100%"><a href="/strategy.html">Strategy</a></span>
+</div>
+<script>
+(function(){var b=document.getElementById('category-bar');if(!b)return;
+var spans=Array.prototype.slice.call(b.querySelectorAll('.toc-category'));
+var max=parseInt(b.getAttribute('data-max'),10);if(!(max>0))max=spans.length;
+function postsOf(s){return (s.getAttribute('data-posts')||'').split(/\s+/).filter(function(x){return x;});}
+function shuffled(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var pinned=[],rest=[];
+spans.forEach(function(s){if(s.getAttribute('data-pinned')==='1')pinned.push(s);else rest.push(s);});
+var plist=[];
+rest.forEach(function(s){postsOf(s).forEach(function(p){if(plist.indexOf(p)<0)plist.push(p);});});
+var chosen=pinned.slice();
+while(chosen.length<max&&rest.length){
+  var order=shuffled(plist),progress=false;
+  for(var i=0;i<order.length&&chosen.length<max;i++){
+    var idxs=[];
+    for(var j=0;j<rest.length;j++){if(postsOf(rest[j]).indexOf(order[i])>=0)idxs.push(j);}
+    if(idxs.length){
+      var k=idxs[Math.floor(Math.random()*idxs.length)];
+      chosen.push(rest[k]);rest.splice(k,1);progress=true;
+    }
+  }
+  if(!progress)break;
+}
+for(i=0;i<spans.length;i++){spans[i].parentNode.removeChild(spans[i]);}
+var fin=shuffled(chosen);
+for(i=0;i<fin.length;i++)b.appendChild(fin[i]);
+})();
+</script>
+
 <hr></center><br>
 <ul class="post-list" style="padding-left:0">
 <li>

@@ -175,6 +175,36 @@ function copyLatex(b){var s=b.closest(".math-wrapper").getAttribute("data-latex-
 </script>
 '''
 
+CATEGORY_RANDOMIZE_JS = '''<script>
+(function(){var b=document.getElementById('category-bar');if(!b)return;
+var spans=Array.prototype.slice.call(b.querySelectorAll('.toc-category'));
+var max=parseInt(b.getAttribute('data-max'),10);if(!(max>0))max=spans.length;
+function postsOf(s){return (s.getAttribute('data-posts')||'').split(/\\s+/).filter(function(x){return x;});}
+function shuffled(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var pinned=[],rest=[];
+spans.forEach(function(s){if(s.getAttribute('data-pinned')==='1')pinned.push(s);else rest.push(s);});
+var plist=[];
+rest.forEach(function(s){postsOf(s).forEach(function(p){if(plist.indexOf(p)<0)plist.push(p);});});
+var chosen=pinned.slice();
+while(chosen.length<max&&rest.length){
+  var order=shuffled(plist),progress=false;
+  for(var i=0;i<order.length&&chosen.length<max;i++){
+    var idxs=[];
+    for(var j=0;j<rest.length;j++){if(postsOf(rest[j]).indexOf(order[i])>=0)idxs.push(j);}
+    if(idxs.length){
+      var k=idxs[Math.floor(Math.random()*idxs.length)];
+      chosen.push(rest[k]);rest.splice(k,1);progress=true;
+    }
+  }
+  if(!progress)break;
+}
+for(i=0;i<spans.length;i++){spans[i].parentNode.removeChild(spans[i]);}
+var fin=shuffled(chosen);
+for(i=0;i<fin.length;i++)b.appendChild(fin[i]);
+})();
+</script>
+'''
+
 FOOTNOTE_JS = '''<script>
 (function(){var m=document.querySelector('.markdown-body');if(!m)return;
 function p(){var n=m.querySelectorAll('.sidenote-content');for(var i=0;i<n.length;i++){var e=n[i],w=e.closest('.sidenote-wrapper');if(window.innerWidth>=1024){e.style.position='absolute';e.style.top=w.querySelector('.footnote-ref').offsetTop+'px';e.style.left='';var r=m.getBoundingClientRect(),avail=window.innerWidth-(r.left+r.width+30)-20;e.style.width=Math.min(270,Math.max(150,avail))+'px'}else{e.style.position='';e.style.top='';e.style.left='';e.style.width=''}}}
@@ -241,7 +271,29 @@ RSS_MAIN_TEMPLATE = '''<?xml version="1.0" ?>
 </rss>'''
 
 
-def make_categories_header(categories, category_slug_map):
+def make_categories_header(categories, category_slug_map, posts_by_category=None, home_cat_config=None):
+    if home_cat_config is not None:
+        pinned = [c for c in home_cat_config.get('pinned', []) if c in categories]
+        max_count = home_cat_config.get('max', len(categories))
+        o = ['<center><hr>']
+        o.append(f'<div id="category-bar" data-max="{max_count}">')
+        for cat in categories:
+            size = min(100, 900 // max(len(cat), 1))
+            cat_file = category_slug_map.get(cat, f'{cat}.html')
+            pinned_flag = '1' if cat in pinned else '0'
+            pinned_cls = ' toc-category-pinned' if cat in pinned else ''
+            posts = ' '.join(posts_by_category.get(cat, []))
+            o.append(
+                f'<span class="toc-category{pinned_cls}" data-pinned="{pinned_flag}" '
+                f'data-posts="{posts}" style="font-size:{size}%">'
+                f'<a href="/{cat_file}">{cat.capitalize()}</a>'
+                f'</span>'
+            )
+        o.append('</div>')
+        o.append(CATEGORY_RANDOMIZE_JS)
+        o.append('<hr></center>')
+        return '\n'.join(o)
+
     o = ['<center><hr>']
     for cat in categories:
         size = min(100, 900 // max(len(cat), 1))
@@ -278,7 +330,8 @@ def make_toc_item(config, metadata):
     )
 
 
-def make_toc(toc_items, all_categories, category_slug_map, title, show_home=False):
+def make_toc(toc_items, all_categories, category_slug_map, title, show_home=False,
+             posts_by_category=None, home_cat_config=None):
     if show_home:
         home = HOME_LINK + '<br>'
     else:
@@ -291,7 +344,7 @@ def make_toc(toc_items, all_categories, category_slug_map, title, show_home=Fals
         + PLANTUML_JS
         + home
         + TOC_TITLE_TEMPLATE.format(title=title)
-        + make_categories_header(all_categories, category_slug_map)
+        + make_categories_header(all_categories, category_slug_map, posts_by_category, home_cat_config)
         + TOC_START
         + ''.join(toc_items)
         + TOC_END
@@ -573,6 +626,11 @@ def main():
     categories = sorted(categories)
     sorted_metadatas = sorted(metadatas, key=lambda x: x.get('date', ''), reverse=True)
 
+    posts_by_category = {}
+    for m in sorted_metadatas:
+        for c in m.get('categories', []):
+            posts_by_category.setdefault(c, []).append(m['filename'])
+
     # Build category slug map (handle post/category name collisions)
     post_slugs = {}
     for m in sorted_metadatas:
@@ -644,8 +702,11 @@ def main():
     # Homepage
     homepage_items = [make_toc_item(config, m) for m in sorted_metadatas]
     site_title = config.get('title', 'Blog')
+    home_cat_config = config.get('home_categories')
     with open('index.html', 'w') as f:
-        f.write(make_toc(homepage_items, categories, category_slug_map, site_title))
+        f.write(make_toc(homepage_items, categories, category_slug_map, site_title,
+                         posts_by_category=posts_by_category,
+                         home_cat_config=home_cat_config if home_cat_config else None))
     print("Generated index.html")
 
     # Category pages

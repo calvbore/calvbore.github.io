@@ -3,3 +3,6 @@ domain: https://cqb.github.io
 icon: /images/icon.png
 category_sort:
   dictionary: alphabetical
+home_categories:
+  pinned: [dictionary]
+  max: 7
