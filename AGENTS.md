@@ -39,6 +39,8 @@ categories: [category1, category2]
 | `vault.local.example` | Source | Template for per-machine vault path config |
 | `vault.local` | Source (gitignored) | Local vault path config, per machine |
 | `config.yml` | Source | Site title, domain, icon |
+| `robots.txt` | Source | AI crawler opt-out, Content-Signal, and canary comment |
+| `_config.yml` | Source | Jekyll excludes — prevents uncannied `/posts/*.html` duplicates |
 | `css/main.css` | Source | Blog styling, dark mode, sidenote styles |
 | `publish.py` (FOOTNOTE_JS) | Source | Inline JS for sidenote positioning & narrow-screen tooltip |
 | `index.html` | Generated | Post listing / homepage |
@@ -72,8 +74,9 @@ python3 publish.py
 - Categories are derived from the `categories` field in each post's frontmatter.
 - **Category sort order**: category pages default to date-descending. Set `category_sort: {category: alphabetical}` in `config.yml` to sort a category's posts alphabetically by title (case-insensitive) instead. Only `alphabetical` is supported; any other value falls back to date order.
 - **Homepage category line**: set `home_categories: {pinned: [cat, ...], max: N}` in `config.yml` to cap the homepage header to N categories. `pinned` categories always show; the rest are picked client-side by `CATEGORY_RANDOMIZE_JS` on every visit (round-robin across posts so one topic's categories don't dominate, then shuffled into random order). `max` defaults to all categories; the feature is homepage-only (category/archive pages keep the full list).
-- **Sidenote margin-footnotes**: `reorganize_footnotes()` in `publish.py` runs post-pandoc: extracts footnote content from the end-section via regex, wraps each footnote ref with `.sidenote-wrapper`/`.sidenote-content`, and replaces the end-section with a compact version. `FOOTNOTE_JS` positions sidenotes on load/resize and handles narrow-screen click-to-expand tooltips. On wide screens (≥1024px), sidenote width adapts via JS (`avail = innerWidth - content.rightEdge - 30px - 20px`, clamped 150–270px).
+- **Sidenote margin-footnotes**: `reorganize_footnotes()` in `publish.py` runs post-pandoc: extracts footnote content from the end-section via regex (handling both pandoc 2's `<section>` and pandoc 3's `<aside>` containers), wraps each footnote ref with `.sidenote-wrapper`/`.sidenote-content`, and replaces the end-section with a compact version. `FOOTNOTE_JS` positions sidenotes on load/resize and handles narrow-screen click-to-expand tooltips. On wide screens (≥1024px), sidenote width adapts via JS (`avail = innerWidth - content.rightEdge - 30px - 20px`, clamped 150–270px).
 - **Short-post previews on TOC pages**: posts under `TOC_PREVIEW_MAX_WORDS` (150, constant in `publish.py`) get a native `<details>`/`<summary>` expander showing the full rendered post inline on the homepage, category pages, and date archives. The preview uses the raw pre-wrapper pandoc HTML (no code/math copy buttons, footnotes section stripped) so no dead JS helpers ship on index pages. The toggle is pure CSS; styles live under `/post-list` rules in `css/main.css`.
+- **AI training canary / opt-out**: `BIGBENCH_CANARY`, `SITE_CANARY_GUID`, and `CANARY_TEXT` in `publish.py` are inserted into every generated page via the small collapsible `CANARY_FOOTER` (post pages, homepage, category pages, date archives) and into `PRE_HEADER` as `noai`/`noimageai` and TDM meta tags. `feed.xml` item descriptions and the channel `<copyright>` also carry the canary. `robots.txt` holds the canary, a `Content-Signal` line, and `Disallow` rules for training crawlers. `_config.yml` excludes `posts/` and non-site source files from Jekyll so no uncannied duplicate `/posts/*.html` pages are published. Do not remove the canary; run `python3 publish.py` after any change.
 
 ## Constraints
 

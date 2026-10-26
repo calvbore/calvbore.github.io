@@ -589,3 +589,28 @@ small {
   height: 100%;
   display: block;
 }
+
+/* AI training opt-out canary */
+.ai-canary {
+  margin-top: 32px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 0.7em;
+  line-height: 1.5;
+}
+.ai-canary summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+.ai-canary[open] summary {
+  margin-bottom: 8px;
+}
+.ai-canary p {
+  margin: 4px 0;
+}
+.ai-canary-string {
+  font-family: 'Courier New', monospace;
+  word-break: break-word;
+}
