@@ -126,7 +126,7 @@ def get_linked_date(date_text):
 # --- HTML templates ---
 
 PRE_HEADER = f'''<!DOCTYPE html>
-<html>
+<html lang="en">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noai, noimageai">
@@ -134,7 +134,9 @@ PRE_HEADER = f'''<!DOCTYPE html>
 <!-- AI-TRAINING-OPT-OUT: {BIGBENCH_CANARY}; Site content canary GUID {SITE_CANARY_GUID} -->
 '''
 
-HEADER_TEMPLATE = '''<link rel="stylesheet" type="text/css" href="/css/main.css">
+HEADER_TEMPLATE = '''<link rel="preload" href="/css/fonts/lmmono10-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/css/fonts/lmmonolt10-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" type="text/css" href="/css/main.css">
 <script>
 MathJax = {
   svg: { fontCache: 'global' }
@@ -234,7 +236,7 @@ RSS_LINK = '<link rel="alternate" type="application/rss+xml" href="/feed.xml" ti
 TITLE_TEMPLATE = '''{home_link}
 <br>
 <h1 style="margin-bottom:7px; font-family:'iA Writer Quattro', Georgia, 'Times New Roman', Times, serif"> {title} </h1>
-<small style="float:left; color: #888"> {date} </small>
+<small class="post-date" style="float:left; color: #888"> {date} </small>
 <br><br><br>
 <title> {title} </title>
 '''
@@ -433,7 +435,7 @@ def build_post_html(metadata, body_html, config, category_slug_map):
     footer_line = (
         '<hr style="border:none;border-top:1px solid var(--border);margin:16px 0 8px 0">\n'
         f'<div style="font-size:0.85em; color:var(--text-secondary)">\n'
-        f'  <span style="float:left">{footer_date}</span>\n'
+        f'  <span class="post-date" style="float:left">{footer_date}</span>\n'
         f'  <span style="float:right">{footer_cats}</span>\n'
         f'  <div style="clear:both"></div>\n'
         f'</div>\n'
