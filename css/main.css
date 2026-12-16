@@ -538,6 +538,9 @@ small {
   border-top: 1px solid var(--border);
   margin: 0.8em 0;
 }
+.footnotes .footnote-back {
+  white-space: nowrap;
+}
 
 @media (min-width: 1024px) {
   body {

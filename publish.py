@@ -622,7 +622,7 @@ def reorganize_footnotes(html):
         # Insert back-link before </p> so it appears inline at end of footnote text
         raw_with_back = re.sub(
             r'</p>\s*$',
-            f' <a href="#fnref{fn_id}" class="footnote-back" role="doc-backlink">'
+            f'&nbsp;<a href="#fnref{fn_id}" class="footnote-back" role="doc-backlink">'
             f'\u21a9\ufe0e</a></p>',
             raw,
         )
