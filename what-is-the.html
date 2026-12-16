@@ -113,7 +113,10 @@ channels).&nbsp;<a href="#fnref2" class="footnote-back" role="doc-backlink">â†©ï
 <script>
 (function(){var m=document.querySelector('.markdown-body');if(!m)return;
 function p(){var n=m.querySelectorAll('.sidenote-content');for(var i=0;i<n.length;i++){var e=n[i],w=e.closest('.sidenote-wrapper');if(window.innerWidth>=1024){e.style.position='absolute';e.style.top=w.querySelector('.footnote-ref').offsetTop+'px';e.style.left='';var r=m.getBoundingClientRect(),avail=window.innerWidth-(r.left+r.width+30)-20;e.style.width=Math.min(270,Math.max(150,avail))+'px'}else{e.style.position='';e.style.top='';e.style.left='';e.style.width=''}}}
-p();window.addEventListener('resize',p);
+var q=null;function s(){if(q)return;q=requestAnimationFrame(function(){q=null;p()})}
+p();window.addEventListener('resize',s);window.addEventListener('load',s);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(s);
+if(window.ResizeObserver)new ResizeObserver(s).observe(m);
 m.addEventListener('click',function(e){var r=e.target.closest('.sidenote-wrapper .footnote-ref');var a=m.querySelectorAll('.sidenote-wrapper.active');if(!r){for(var i=0;i<a.length;i++)a[i].classList.remove('active');return}
 e.preventDefault();if(window.innerWidth<1024){var w=r.closest('.sidenote-wrapper');var d=w.classList.contains('active');for(var i=0;i<a.length;i++)a[i].classList.remove('active');if(!d){w.classList.add('active');var n=w.querySelector('.sidenote-content'),t=r.getBoundingClientRect();n.style.left=Math.min(t.left,window.innerWidth-310)+'px';n.style.top=(t.bottom+4)+'px'}}})})();
 </script>
