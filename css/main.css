@@ -502,6 +502,10 @@ small {
   border-radius: 3px;
   transition: background-color 0.2s;
 }
+.sidenote-wrapper .footnote-ref sup {
+  font-size: 0.65em;
+  line-height: 0;
+}
 @media (min-width: 1024px) {
   .sidenote-wrapper:hover .footnote-ref {
     background: var(--fn-highlight);
@@ -514,16 +518,25 @@ small {
   font-weight: 600;
 }
 .footnotes {
-  font-size: 0.85em;
+  font-size: 0.75em;
+  line-height: 1.45;
   color: var(--text-secondary);
 }
 .footnotes ol {
   padding-left: 1.2em;
   padding-right: 1.2em;
+  margin: 0;
+}
+.footnotes li {
+  margin: 0.15em 0;
+}
+.footnotes p {
+  margin: 0.15em 0;
 }
 .footnotes hr {
   border: none;
   border-top: 1px solid var(--border);
+  margin: 0.8em 0;
 }
 
 @media (min-width: 1024px) {
