@@ -587,7 +587,7 @@ def reorganize_footnotes(html):
         fn_id = m.group(1)
         raw = m.group(2).strip()
         raw = re.sub(
-            rf'<a[\s\S]*?href="#fnref{fn_id}"[\s\S]*?class="footnote-back"[\s\S]*?>[\s\S]*?</a>',
+            r'<a\b[^>]*class="footnote-back"[^>]*>[\s\S]*?</a>',
             '', raw,
         )
         raw = raw.replace('\u21a9', '').replace('\ufe0e', '').strip()
