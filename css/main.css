@@ -10,6 +10,13 @@
   --code-bg: #e9e4d8;
   --blockquote-border: #ddd;
   --fn-highlight: rgba(255, 200, 50, 0.12);
+  --hl-default: rgba(255, 220, 0, 0.42);
+  --hl-red: rgba(255, 80, 80, 0.32);
+  --hl-orange: rgba(255, 165, 0, 0.32);
+  --hl-yellow: rgba(255, 220, 0, 0.42);
+  --hl-green: rgba(80, 200, 120, 0.32);
+  --hl-blue: rgba(80, 150, 255, 0.32);
+  --hl-purple: rgba(170, 110, 255, 0.32);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -25,6 +32,13 @@
     --code-bg: #2a2a2a;
     --blockquote-border: #444;
     --fn-highlight: rgba(255, 200, 50, 0.07);
+    --hl-default: rgba(255, 220, 0, 0.28);
+    --hl-red: rgba(255, 80, 80, 0.30);
+    --hl-orange: rgba(255, 165, 0, 0.28);
+    --hl-yellow: rgba(255, 220, 0, 0.28);
+    --hl-green: rgba(80, 200, 120, 0.28);
+    --hl-blue: rgba(80, 150, 255, 0.30);
+    --hl-purple: rgba(170, 110, 255, 0.30);
   }
 }
 
@@ -40,6 +54,13 @@ html.light {
   --code-bg: #e9e4d8;
   --blockquote-border: #ddd;
   --fn-highlight: rgba(255, 200, 50, 0.12);
+  --hl-default: rgba(255, 220, 0, 0.42);
+  --hl-red: rgba(255, 80, 80, 0.32);
+  --hl-orange: rgba(255, 165, 0, 0.32);
+  --hl-yellow: rgba(255, 220, 0, 0.42);
+  --hl-green: rgba(80, 200, 120, 0.32);
+  --hl-blue: rgba(80, 150, 255, 0.32);
+  --hl-purple: rgba(170, 110, 255, 0.32);
 }
 
 html.dark {
@@ -54,6 +75,13 @@ html.dark {
   --code-bg: #2a2a2a;
   --blockquote-border: #444;
   --fn-highlight: rgba(255, 200, 50, 0.07);
+  --hl-default: rgba(255, 220, 0, 0.28);
+  --hl-red: rgba(255, 80, 80, 0.30);
+  --hl-orange: rgba(255, 165, 0, 0.28);
+  --hl-yellow: rgba(255, 220, 0, 0.28);
+  --hl-green: rgba(80, 200, 120, 0.28);
+  --hl-blue: rgba(80, 150, 255, 0.30);
+  --hl-purple: rgba(170, 110, 255, 0.30);
 }
 
 /* iA Writer Quattro (OFL-1.1, by Information Architects Inc.) */
@@ -384,6 +412,39 @@ ul.post-list li {
 .markdown-body pre code {
   padding: 0;
   background: none;
+}
+
+
+
+.markdown-body mark {
+  background: var(--hl-default);
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+.markdown-body mark.hl-red {
+  background: var(--hl-red);
+}
+
+.markdown-body mark.hl-orange {
+  background: var(--hl-orange);
+}
+
+.markdown-body mark.hl-yellow {
+  background: var(--hl-yellow);
+}
+
+.markdown-body mark.hl-green {
+  background: var(--hl-green);
+}
+
+.markdown-body mark.hl-blue {
+  background: var(--hl-blue);
+}
+
+.markdown-body mark.hl-purple {
+  background: var(--hl-purple);
 }
 
 .markdown-body blockquote {

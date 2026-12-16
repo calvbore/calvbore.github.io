@@ -463,6 +463,26 @@ def defancify(text):
     return text.replace('\u2019', "'").replace('\u201c', '"').replace('\u201d', '"').replace('\u2026', '...')
 
 
+HIGHLIGHT_COLOR_CLASSES = {
+    '🔴': 'hl-red',
+    '🟠': 'hl-orange',
+    '🟡': 'hl-yellow',
+    '🟢': 'hl-green',
+    '🔵': 'hl-blue',
+    '🟣': 'hl-purple',
+}
+
+
+def style_colored_highlights(html):
+    pattern = re.compile(
+        r'<mark>(' + '|'.join(HIGHLIGHT_COLOR_CLASSES) + r')\ufe0f?'
+    )
+    return pattern.sub(
+        lambda m: f'<mark class="{HIGHLIGHT_COLOR_CLASSES[m.group(1)]}">',
+        html,
+    )
+
+
 def format_word_count(n):
     s = f'{n:,}'
     if n >= 10000:
@@ -694,16 +714,17 @@ def main():
                 tmp_path = f.name
 
             result = subprocess.run(
-                ['pandoc', '-f', 'markdown', '-t', 'html', '--mathjax', tmp_path],
+                ['pandoc', '-f', 'markdown+mark', '-t', 'html', '--mathjax', tmp_path],
                 capture_output=True, text=True, check=True,
             )
-            preview_html = defancify(result.stdout)
+            rendered_html = style_colored_highlights(result.stdout)
+            preview_html = defancify(rendered_html)
             preview_html = re.sub(
                 r'<section[^>]*id="footnotes".*?</section>',
                 '', preview_html, flags=re.DOTALL,
             )
             metadata['_preview_html'] = preview_html
-            body_html = wrap_code_blocks(result.stdout)
+            body_html = wrap_code_blocks(rendered_html)
             body_html = wrap_math_blocks(body_html)
             body_html = reorganize_footnotes(body_html)
         except subprocess.CalledProcessError as e:
